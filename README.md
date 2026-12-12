@@ -1,150 +1,206 @@
-# 🎨 Cymbal Paint Agent
+# Cymbal Paint Agent
 
-A multi-agent AI assistant for "Cymbal Shops" paint department, built with the **Google Agent Development Kit (ADK)**, deployed on **Vertex AI Agent Engine**, and served through an interactive **Chainlit** chat UI.
+A cloud-native, multi-agent AI shopping assistant for paint product discovery, room planning, and automated cost estimation.
 
-The assistant helps users:
-1. Discover available paint products (colors, price, coverage rate) through an intelligent search over the store's catalog (Vertex AI Search).
-2. Provide their room dimensions (length, width, height, doors, and windows).
-3. Automatically calculate the required number of paint buckets (2.5L each) and the total estimated cost.
+Built with **Google Agent Development Kit (ADK)**, powered by **Gemini**, and deployed on **Vertex AI Agent Engine**.
 
----
-
-## 🧠 Architecture
-
-The project is built as a hierarchical **multi-agent system** using ADK, where each agent handles one specific task and then hands the conversation off to the next:
-
-```
-root_agent (product_selector)
-│
-├── search_agent            → Searches for paint products via Vertex AI Search
-│
-└── room_planner_agent      → Collects the room dimensions from the user
-    │
-    └── coverage_calculator_agent → Calculates wall area, bucket count, and cost
-```
-
-- **`product_selector` (root agent):** Greets the user, introduces Cymbal Shops' paint products via `search_agent`, and stores the user's selection (`SELECTED_PAINT`, `COVERAGE_RATE`, `PRICE`) in the session state.
-- **`search_agent`:** Uses the `VertexAiSearchTool` to search the paint product catalog (Vertex AI Search Data Store).
-- **`room_planner_agent`:** Receives the selected product's details and gathers the room dimensions from the user.
-- **`coverage_calculator_agent`:** Uses a calculation tool (`paint_coverage_calculator`) to compute the net wall area (after subtracting doors and windows), then calculates the number of paint buckets and total cost based on the number of coats.
-
-Every model call and response inside `coverage_calculator_agent` is logged to **Cloud Logging** via `callback_logging.py` for monitoring and debugging purposes.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Google ADK](https://img.shields.io/badge/Google%20ADK-4285F4?style=flat-square&logo=google&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
+![Google Cloud](https://img.shields.io/badge/Google%20Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
 ---
 
-## 📁 Project Structure
+## Overview
 
+Cymbal Paint Agent transforms the traditional paint shopping experience into an intelligent, conversational workflow.
+
+The system combines hierarchical agent orchestration, retrieval-grounded product recommendations, shared session state, and deterministic calculation tools to guide customers from product selection to purchase planning.
+
+## Key Features
+
+- **Multi-Agent Orchestration:** Specialized agents coordinated through Google ADK.
+- **Retrieval-Augmented Generation (RAG):** Product recommendations grounded in a paint catalog indexed by Vertex AI Search.
+- **Function Calling:** Deterministic paint coverage, quantity, and cost calculations.
+- **Session State Management:** Context sharing across agents throughout the conversation.
+- **Cloud Deployment:** Managed agent execution through Vertex AI Agent Engine.
+- **Observability:** Model interaction logging through Google Cloud Logging.
+- **Interactive Interface:** Chainlit-based conversational UI with product image rendering.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    U[User] --> UI[Chainlit Interface]
+    UI --> AE[Vertex AI Agent Engine]
+    AE --> PS[Product Selector - Root Agent]
+
+    PS --> SA[Search Agent]
+    PS --> RP[Room Planner Agent]
+
+    SA --> VS[Vertex AI Search]
+    VS --> PC[(Paint Product Catalog)]
+
+    RP --> CC[Coverage Calculator Agent]
+    CC --> CT[Python Calculation Tool]
+    CC --> CL[Cloud Logging]
+
+    PS <--> SS[(Session State)]
+    RP <--> SS
 ```
-.
+
+### Agent Responsibilities
+
+| Agent | Responsibility |
+|---|---|
+| **Product Selector** | Root agent responsible for conversation orchestration, product selection, and session state management. |
+| **Search Agent** | Retrieves relevant product information using Vertex AI Search. |
+| **Room Planner** | Collects room dimensions, doors, windows, and painting requirements. |
+| **Coverage Calculator** | Executes calculation tools to determine net wall area, required paint buckets, and estimated cost. |
+
+The architecture separates language understanding, information retrieval, and numerical computation into specialized components.
+
+---
+
+## AI Engineering
+
+| Component | Implementation |
+|---|---|
+| Agent Architecture | Hierarchical multi-agent system |
+| Agent Framework | Google Agent Development Kit |
+| Foundation Model | Google Gemini |
+| Retrieval | Vertex AI Search |
+| Tool Integration | Python function calling |
+| Context Management | ADK session state |
+| Agent Hosting | Vertex AI Agent Engine |
+| Observability | Google Cloud Logging |
+
+Product information is retrieved from the catalog rather than generated from model knowledge, while numerical calculations are handled by dedicated Python tools.
+
+---
+
+## Project Structure
+
+```text
+cymbal-paint-agent/
 ├── paint_agent/
-│   ├── agent.py                     # Root agent (product_selector)
-│   ├── tools.py                     # Session state helper (set_session_value)
-│   ├── callback_logging.py          # Logs model requests/responses to Cloud Logging
+│   ├── agent.py
+│   ├── tools.py
+│   ├── callback_logging.py
 │   └── sub_agents/
-│       ├── search_agent/            # Product search agent
-│       └── room_planner/            # Room planning agent
+│       ├── search_agent/
+│       └── room_planner/
 │           └── sub_agents/
-│               └── coverage_calculator/  # Coverage & cost calculator agent
-│
+│               └── coverage_calculator/
 ├── chainlit_ui/
-│   └── app.py                       # Chat UI (Chainlit) connected to the Agent Engine
-│
-├── deploy.py                        # Deploys the agent to Vertex AI Agent Engine
-├── list_engines.py                  # Lists all Agent Engines deployed under the project
-├── Dockerfile                       # Runs the Chainlit UI on Cloud Run
+│   └── app.py
+├── deploy.py
+├── list_engines.py
+├── Dockerfile
 ├── requirements.txt
-└── .env                             # Environment variables (not committed to GitHub)
+└── README.md
 ```
 
 ---
 
-## ⚙️ Requirements
+## Getting Started
+
+### Prerequisites
 
 - Python 3.12+
-- A Google Cloud project with the following enabled:
-  - Vertex AI API
-  - Vertex AI Agent Engine
-  - Vertex AI Search (Data Store + Search Engine for the paint catalog)
-  - Cloud Storage (bucket for Agent Engine staging files)
-  - Cloud Logging
+- Google Cloud project with billing enabled
+- Vertex AI and Vertex AI Agent Engine
+- Vertex AI Search data store and search engine
+- Cloud Storage staging bucket
+- Google Cloud authentication
 
----
+### 1. Installation
 
-## 🔑 Environment Variables (`.env`)
+```bash
+git clone https://github.com/samahelmenady/cymbal-paint-agent.git
+cd cymbal-paint-agent
+pip install -r requirements.txt
+```
 
-Create a `.env` file in the project root with:
+### 2. Environment Configuration
+
+Create a `.env` file in the project root:
 
 ```env
 GOOGLE_GENAI_USE_VERTEXAI=TRUE
 GOOGLE_CLOUD_PROJECT=your-project-id
 GOOGLE_CLOUD_LOCATION=us-central1
-RESOURCES_BUCKET=your-project-id-bucket
+RESOURCES_BUCKET=your-staging-bucket
 MODEL=gemini-2.5-flash
 SEARCH_ENGINE_ID=your-search-engine-id
 DATA_STORE_ID=your-data-store-id
-AGENT_RESOURCE_NAME=projects/.../locations/.../reasoningEngines/...
+AGENT_RESOURCE_NAME=your-agent-resource-name
 ```
 
-> Note: `AGENT_RESOURCE_NAME` is filled in after the agent is successfully deployed (see next step).
+Use a Gemini model available in your Google Cloud project and region. Never commit credentials or environment secrets to version control.
 
----
+### 3. Deploy the Agent
 
-## 🚀 Setup & Deployment
-
-### 1. Install dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 2. Deploy the agent to Vertex AI Agent Engine
 ```bash
 python deploy.py
 ```
-This script wraps `root_agent` and deploys it to Agent Engine, then prints its `resource_name` — copy it into `AGENT_RESOURCE_NAME` in your `.env`.
 
-### 3. (Optional) List all deployed Agent Engines
+Copy the generated resource name into `AGENT_RESOURCE_NAME`.
+
+To list deployed agent instances:
+
 ```bash
 python list_engines.py
 ```
 
-### 4. Run the chat UI locally (Chainlit)
+### 4. Run the Interface
+
 ```bash
 chainlit run chainlit_ui/app.py -w
 ```
 
-### 5. Deploy to Cloud Run via Docker
+### 5. Docker
+
 ```bash
 docker build -t cymbal-paint-agent .
 docker run -p 8080:8080 --env-file .env cymbal-paint-agent
 ```
-The Dockerfile serves the Chainlit UI on port `8080` and is ready to deploy directly to **Cloud Run**.
+
+The containerized interface is designed for deployment on Google Cloud Run.
 
 ---
 
-## 🛠️ Tech Stack
+## Technology Stack
 
-| Technology | Purpose |
+| Layer | Technologies |
 |---|---|
-| Google ADK (`google-adk`) | Building agents and orchestrating hand-offs between them |
-| Vertex AI Agent Engine | Hosting and running the multi-agent system |
-| Vertex AI Search | Intelligent search over the paint product catalog |
-| Chainlit | Chat UI |
-| BeautifulSoup4 | Converts `<img>` tags in agent responses into inline images in the UI |
-| Cloud Logging | Logs model interactions for monitoring |
-| Docker / Cloud Run | Deploys the UI as a web service |
+| AI & Agent Orchestration | Gemini, Google ADK |
+| Retrieval & Grounding | Vertex AI Search |
+| Backend | Python |
+| User Interface | Chainlit, BeautifulSoup4 |
+| Cloud Infrastructure | Vertex AI Agent Engine, Cloud Storage, Cloud Run |
+| Deployment | Docker |
+| Monitoring | Google Cloud Logging |
 
 ---
 
-## 🙏 Credits & References
+## References
 
-- Built with the help of the Google Skills Boost lab:
-  [Lab: Build a Multi-Agent System with ADK](https://www.skills.google/paths/3802/course_templates/1445/labs/629099)
-- Used as a primary reference the repository:
-  [`wkw8402/cymbal-paint-agentt`](https://github.com/wkw8402/cymbal-paint-agentt)
+- [Google Agent Development Kit](https://google.github.io/adk-docs/)
+- [Vertex AI Agent Engine](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview)
+- [Google Skills — Build a Multi-Agent System with ADK](https://www.skills.google/paths/3802/course_templates/1445/labs/629099)
+- [Reference Implementation](https://github.com/wkw8402/cymbal-paint-agentt)
 
 ---
 
-## 📌 Notes
+## Author
 
-- Make sure `.env` is never committed to GitHub (add it to `.gitignore`).
-- After modifying any sub-agent, re-run `deploy.py` to update the deployed version on Agent Engine.
+**Samah Elmenady** | Generative AI Engineer
+
+[GitHub](https://github.com/samahelmenady) |
+[LinkedIn](https://www.linkedin.com/in/samah-elmenady-9937182a2/) |
+[Portfolio](https://samahelmenady.vercel.app/) |
+[Email](mailto:samahelmenady@gmail.com)
