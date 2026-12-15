@@ -27,23 +27,23 @@ It supports local Gemini API execution without requiring a Google Cloud project,
 
 ## Application Screenshots
 
-### Product Comparison
+## Application Screenshots
 
-<img width="1917" height="1015" alt="Screenshot 2026-12-16 001147" src="https://github.com/user-attachments/assets/c86490d2-a005-480f-9d55-5a4000512e21" />
+### Product Comparison & Budget Optimization
 
+<img width="1917" height="1015" alt="Product Comparison and Budget Optimization" src="https://github.com/user-attachments/assets/c86490d2-a005-480f-9d55-5a4000512e21" />
 
-### Color Recommendation
+### AI Color Consultation & Product Selection
 
-<img width="1917" height="917" alt="Screenshot 2026-12-16 001204" src="https://github.com/user-attachments/assets/2ff610c4-9388-4e98-b913-9b514e34b52c" />
+<img width="1917" height="917" alt="AI Color Consultation and Product Selection" src="https://github.com/user-attachments/assets/2ff610c4-9388-4e98-b913-9b514e34b52c" />
 
+### AI-Powered Multi-Room Planning
 
-### AI-Powered Room Planning
+<img width="1917" height="1015" alt="AI-Powered Multi-Room Planning" src="https://github.com/user-attachments/assets/442dc8dc-8b1a-4239-826a-e65cda0df8ff" />
 
-<img width="1917" height="1015" alt="Screenshot 2026-12-16 001220" src="https://github.com/user-attachments/assets/442dc8dc-8b1a-4239-826a-e65cda0df8ff" />
+### Project Planning & Estimation Dashboard
 
-### Project Estimation
-
-<img width="1917" height="917" alt="Screenshot 2026-12-16 001257" src="https://github.com/user-attachments/assets/be1132c3-6af3-4c04-bd27-d8b906161489" />
+<img width="1917" height="917" alt="Project Planning and Estimation Dashboard" src="https://github.com/user-attachments/assets/be1132c3-6af3-4c04-bd27-d8b906161489" />
 
 ## Multi-Agent Architecture
 
