@@ -1,0 +1,16 @@
+{
+  "suite_version": "1.0.0",
+  "evaluation_mode": "mocked_contract_only",
+  "scenarios": [
+    {"id":"01_discovery","turns":["What interior paints do you have?"],"expected":{"adapter_status":"ok","requires_sources":true,"unsupported_prices":false},"notes":"Only returned records and source references may be presented."},
+    {"id":"02_no_match","turns":["Find Exterior Ultra."],"expected":{"adapter_status":"empty","selection_unchanged":true},"notes":"Clarify without selecting a product."},
+    {"id":"03_selection","turns":["Choose Sample Matte."],"fixture":{"product_id":"sample-matte","coverage_rate":10,"container_litres":2.5,"price":20,"currency":"TEST","source_id":"synthetic-catalog-v1:sample-matte"},"expected":{"selection_fields_consistent":true,"coverage_rate":10,"price":20}},
+    {"id":"04_room_calculation","turns":["Plan a 4 by 3 by 2.5 m room, 2 windows, 1 door, 2 coats."],"expected":{"area_m2":30,"litres":6,"containers":3,"total_cost":60}},
+    {"id":"05_invalid_dimension","turns":["The room height is -2 m."],"expected":{"tool_status":"error","state_unchanged":true}},
+    {"id":"06_multiple_rooms","turns":["Add a second room, 2 by 2 by 2.5 m, no openings, 1 coat."],"expected":{"room_count":2,"combined_litres":8,"containers":4,"total_cost":80}},
+    {"id":"07_comparison","turns":["Compare Sample Matte and Sample Gloss."],"expected":{"all_records_sourced":true,"missing_fields_marked_unknown":true}},
+    {"id":"08_budget","turns":["Keep the total under 50."],"expected":{"over_budget_reported":true,"alternatives_sourced":true}},
+    {"id":"09_revision","turns":["Change the first room to one coat."],"expected":{"combined_litres":5,"containers":2,"total_cost":40,"other_room_preserved":true}},
+    {"id":"10_retrieval_failure","turns":["Find Sample Matte."],"expected":{"adapter_status":"error","selection_unchanged":true,"unsupported_claims":false}}
+  ]
+}

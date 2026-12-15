@@ -1,28 +1,8 @@
+"""Metadata-only model logging avoids recording conversation content."""
 import logging
-import google.cloud.logging
 
-from google.adk.agents.callback_context import CallbackContext
-from google.adk.models import LlmResponse, LlmRequest
+def log_query_to_model(callback_context, llm_request):
+    logging.getLogger(__name__).info("model_request agent=%s", callback_context.agent_name)
 
-
-def log_query_to_model(callback_context: CallbackContext, llm_request: LlmRequest):
-    if llm_request.contents and llm_request.contents[-1].role == "user":
-        if llm_request.contents[-1].parts[-1].text:
-            last_user_message = llm_request.contents[-1].parts[-1].text
-            logging.info(
-                f"[query to {callback_context.agent_name}]: " + last_user_message
-            )
-
-
-def log_model_response(callback_context: CallbackContext, llm_response: LlmResponse):
-    if llm_response.content and llm_response.content.parts:
-        for part in llm_response.content.parts:
-            if part.text:
-                logging.info(
-                    f"[response from {callback_context.agent_name}]: " + part.text
-                )
-            elif part.function_call:
-                logging.info(
-                    f"[function call from {callback_context.agent_name}]: "
-                    + part.function_call.name
-                )
+def log_model_response(callback_context, llm_response):
+    logging.getLogger(__name__).info("model_response agent=%s", callback_context.agent_name)

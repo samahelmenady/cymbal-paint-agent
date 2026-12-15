@@ -1,0 +1,32 @@
+{
+  "catalog_version": "1.0.0",
+  "catalog_type": "synthetic_training_fixture",
+  "products": [
+    {
+      "product_id": "synthetic-sample-matte",
+      "name": "Sample Matte (Synthetic)",
+      "coverage_rate": 10,
+      "container_litres": 2.5,
+      "price": 20,
+      "currency": "TEST",
+      "source_id": "synthetic-catalog-v1:sample-matte",
+      "source_title": "Synthetic offline fixture; not live inventory",
+      "source_freshness": "2026-12-15T00:00:00Z",
+      "colors": ["white", "warm grey"],
+      "synthetic": true
+    },
+    {
+      "product_id": "synthetic-sample-gloss",
+      "name": "Sample Gloss (Synthetic)",
+      "coverage_rate": 8,
+      "container_litres": 2.5,
+      "price": 24,
+      "currency": "TEST",
+      "source_id": "synthetic-catalog-v1:sample-gloss",
+      "source_title": "Synthetic offline fixture; not live inventory",
+      "source_freshness": "2026-12-15T00:00:00Z",
+      "colors": ["white", "blue"],
+      "synthetic": true
+    }
+  ]
+}

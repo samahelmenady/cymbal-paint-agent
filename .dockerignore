@@ -1,0 +1,43 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+*credentials*.json
+*key*.json
+service-account*.json
+
+# Version control, backups, and IDE files
+.git
+.gitignore
+backups
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Virtual environments and caches
+.venv
+venv
+env
+**/__pycache__
+*.py[cod]
+.pytest_cache
+
+# Frontend dependencies and build artifacts
+node_modules
+frontend/node_modules
+frontend/dist
+frontend/.vite
+*.tsbuildinfo
+
+# Generated outputs, legacy state, and archives
+runtime
+*.log
+logs
+*.db
+*.zip
+legacy/chainlit_ui/.chainlit
+legacy/chainlit_ui/.files

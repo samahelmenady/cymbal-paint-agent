@@ -1,9 +1,16 @@
-# Environment variables
+# Secrets and environment variables
 .env
 .env.*
 !.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+gcloud-service-key.json
+key.json
+service-account*.json
+*credentials*.json
 
-# Python
+# Python caches and build artifacts
 __pycache__/
 *.py[cod]
 *$py.class
@@ -24,6 +31,7 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+.pytest_cache/
 
 # Virtual environments
 venv/
@@ -31,34 +39,35 @@ env/
 ENV/
 .venv/
 
-# Google Cloud
-gcloud-service-key.json
-key.json
-service-account*.json
-*credentials*.json
+# Frontend dependencies and generated outputs
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
 
-# Chainlit
+# Legacy Chainlit runtime state
 .chainlit/
 .files/
 chainlit.db
+legacy/chainlit_ui/.chainlit/
+legacy/chainlit_ui/.files/
+legacy/chainlit_ui/chainlit.db
 
-# Logs
+# Generated runtime data, logs, and archives
+runtime/
 *.log
 logs/
+*.zip
+cymbal_project.zip
 
-# IDE
+# Backups (kept outside source tree)
+backups/
+
+# IDE and OS
 .vscode/
 .idea/
 *.swp
 *.swo
-
-# OS
 .DS_Store
 Thumbs.db
-
-# Project archives / large bundles
-cymbal_project.zip
-*.zip
-
-# Docker
-.dockerignore
